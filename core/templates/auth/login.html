@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login • Sombat Rental</title>
+
+  <style>
+    :root{
+      --bg0:#070B16;
+      --bg1:#0B1220;
+      --card:#0F172A;
+      --stroke:rgba(255,255,255,.10);
+      --stroke2:rgba(255,255,255,.14);
+      --text:#E5E7EB;
+      --muted:#94A3B8;
+      --muted2:#CBD5E1;
+      --primary:#2563EB;
+      --primary2:#1D4ED8;
+      --danger:#EF4444;
+      --dangerBg:rgba(239,68,68,.14);
+      --success:#22C55E;
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Thai", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 0%, rgba(37,99,235,.22), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.14), transparent 55%),
+        radial-gradient(1200px 700px at 50% 110%, rgba(168,85,247,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .shell{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    @media (max-width: 880px){
+      .shell{grid-template-columns:1fr; max-width:520px}
+      .hero{display:none}
+    }
+
+    .hero{
+      position:relative;
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      padding:26px;
+    }
+
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 300px at 30% 20%, rgba(37,99,235,.28), transparent 60%),
+        radial-gradient(500px 260px at 80% 40%, rgba(34,197,94,.18), transparent 60%),
+        radial-gradient(520px 280px at 40% 90%, rgba(168,85,247,.16), transparent 60%);
+      filter: blur(8px);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .hero > *{position:relative; z-index:1}
+
+    .brandRow{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .logo{
+      width:44px; height:44px;
+      border-radius:14px;
+      display:grid; place-items:center;
+      background: rgba(37,99,235,.18);
+      border:1px solid rgba(37,99,235,.35);
+      box-shadow: 0 10px 30px rgba(37,99,235,.18);
+      font-size:18px;
+    }
+    .brandRow .brand{
+      display:flex; flex-direction:column;
+      line-height:1.1;
+    }
+    .brandTitle{font-weight:700; letter-spacing:.2px}
+    .brandSub{font-size:13px; color:var(--muted)}
+
+    .hero h2{
+      margin:10px 0 8px;
+      font-size:28px;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted2);
+      max-width:44ch;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .chips{
+      display:flex; flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+    .chip{
+      font-size:12px;
+      color:var(--muted2);
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      padding:8px 10px;
+      border-radius:999px;
+    }
+
+    /* Card login */
+    .card{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: rgba(15,23,42,.72);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      padding:22px;
+      overflow:hidden;
+      position:relative;
+    }
+    .card:after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: linear-gradient(120deg, rgba(37,99,235,.22), rgba(34,197,94,.10), rgba(168,85,247,.12));
+      opacity:.25;
+      filter: blur(22px);
+      pointer-events:none;
+    }
+    .card > *{position:relative; z-index:1}
+
+    .cardHead{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .titleWrap h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:.2px;
+    }
+    .titleWrap .sub{
+      margin-top:6px;
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--muted2);
+      white-space:nowrap;
+    }
+
+    .err{
+      background: var(--dangerBg);
+      border:1px solid rgba(239,68,68,.35);
+      color:#FECACA;
+      padding:10px 12px;
+      border-radius:12px;
+      margin: 10px 0 14px;
+      font-size:13px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .err .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--danger);
+      margin-top:5px;
+      flex:0 0 auto;
+    }
+
+    .form{
+      display:grid;
+      gap:12px;
+      margin-top:10px;
+    }
+
+    label{
+      display:block;
+      font-size:12px;
+      color: var(--muted2);
+      margin: 0 0 6px;
+    }
+
+    .field{
+      border:1px solid var(--stroke);
+      background: rgba(7,11,22,.55);
+      border-radius: 14px;
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .field:focus-within{
+      border-color: rgba(37,99,235,.55);
+      transform: translateY(-1px);
+    }
+
+    .icon{
+      width:18px; height:18px;
+      opacity:.85;
+      flex:0 0 auto;
+    }
+
+    /* ให้ input ที่ Django render มา “เข้าธีม” */
+    .field input{
+      width:100%;
+      border:0 !important;
+      outline:none !important;
+      background:transparent !important;
+      color:var(--text) !important;
+      font-size:14px;
+      padding:0 !important;
+    }
+    .field input::placeholder{color: rgba(148,163,184,.75)}
+
+    .toggle{
+      border:0;
+      background: transparent;
+      color: var(--muted2);
+      font-size:12px;
+      cursor:pointer;
+      padding:6px 8px;
+      border-radius:10px;
+      transition: background .12s ease;
+      flex:0 0 auto;
+    }
+    .toggle:hover{background: rgba(255,255,255,.06)}
+
+    .actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top:6px;
+    }
+
+    .hint{
+      font-size:12px;
+      color: var(--muted);
+    }
+
+    .btn{
+      width:100%;
+      margin-top:10px;
+      padding:11px 12px;
+      border:0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--primary), var(--primary2));
+      color:white;
+      font-weight:700;
+      letter-spacing:.2px;
+      cursor:pointer;
+      box-shadow: 0 12px 28px rgba(37,99,235,.28);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(37,99,235,.32);
+      filter: brightness(1.02);
+    }
+    .btn:active{transform: translateY(0)}
+
+    .footer{
+      margin-top:12px;
+      font-size:12px;
+      color: var(--muted);
+      text-align:center;
+    }
+
+    /* small helper */
+    .sr{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+
+    <!-- Left: Hero (desktop) -->
+    <section class="hero" aria-hidden="true">
+      <div class="brandRow">
+        <div class="logo">🏠</div>
+        <div class="brand">
+          <div class="brandTitle">Sombat Rental</div>
+          <div class="brandSub">Meter • Invoice • Receipt</div>
+        </div>
+      </div>
+
+      <h2>ระบบจดมิเตอร์ & ออกบิล<br>ใช้งานง่าย ปลอดภัย</h2>
+      <p>
+        เข้าสู่ระบบเพื่อทำรายการจดมิเตอร์ สรุปรายรับ และพิมพ์ใบเสร็จได้ทันที
+        รองรับทั้งเจ้าของ 1 และเจ้าของ 2
+      </p>
+
+      <div class="chips">
+        <div class="chip">🔒 Login Required</div>
+        <div class="chip">⚡ Fast Workflow</div>
+        <div class="chip">🧾 Printable Receipt</div>
+        <div class="chip">📱 Mobile Friendly</div>
+      </div>
+    </section>
+
+    <!-- Right: Login Card -->
+    <main class="card">
+      <div class="cardHead">
+        <div class="titleWrap">
+          <h1>เข้าสู่ระบบ</h1>
+          <div class="sub">กรอกบัญชีผู้ใช้เพื่อเข้าไปหน้า “จดมิเตอร์” อัตโนมัติ</div>
+        </div>
+        <div class="badge">Secure Access</div>
+      </div>
+
+      {% if form.errors %}
+        <div class="err" role="alert">
+          <div class="dot"></div>
+          <div>
+            <div style="font-weight:700;margin-bottom:2px;">เข้าสู่ระบบไม่สำเร็จ</div>
+            <div>Username หรือ Password ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</div>
+          </div>
+        </div>
+      {% endif %}
+
+      <form method="post" class="form" novalidate>
+        {% csrf_token %}
+
+        {# รองรับ redirect ด้วย next (สำคัญ) #}
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <div>
+          <label for="id_username">Username</label>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M20 21a8 8 0 10-16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 13a4.5 4.5 0 100-9 4.5 4.5 0 000 9z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            {{ form.username }}
+          </div>
+        </div>
+
+        <div>
+          <label for="id_password">Password</label>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M7 11V8a5 5 0 0110 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6 11h12v9H6z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            {{ form.password }}
+            <button class="toggle" type="button" id="togglePw">Show</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="hint">Tip: ใช้บัญชีที่สร้างด้วย <code style="color:#cbd5e1">createsuperuser</code></div>
+        </div>
+
+        <button class="btn" type="submit">Login</button>
+      </form>
+
+      <div class="footer">
+        © {{ now|default:"" }} Sombat Rental System • Design by Sahatchai
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // show/hide password (รองรับ input ที่ Django render มา)
+    (function(){
+      const btn = document.getElementById('togglePw');
+      if(!btn) return;
+
+      const pw = document.getElementById('id_password');
+      if(!pw) return;
+
+      btn.addEventListener('click', function(){
+        const isPw = pw.getAttribute('type') === 'password';
+        pw.setAttribute('type', isPw ? 'text' : 'password');
+        btn.textContent = isPw ? 'Hide' : 'Show';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    
+    <div class="p-5 mb-4 bg-dark text-white rounded-3 shadow position-relative overflow-hidden">
+        <div style="position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+        
+        <div class="container-fluid py-3 position-relative">
+            <h1 class="display-4 fw-bold">🏠 ยินดีต้อนรับสู่ Sombat Rental</h1>
+            <p class="col-md-8 fs-4 text-white-50">
+                ระบบจัดการหอพัก - บริหารจัดการค่าเช่า จดมิเตอร์น้ำ-ไฟ และออกใบเสร็จรับเงินได้อย่างง่ายดายและแม่นยำ
+            </p>
+            
+            <div class="mt-4">
+                <p class="mb-2 fw-bold text-white-50 text-uppercase small">เลือกส่วนงานเพื่อเริ่มจดมิเตอร์:</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'meter_input' %}" class="btn btn-primary btn-lg fw-bold px-4 shadow-sm rounded-pill">
+                        <i class="fas fa-user-tie me-2"></i> Sombat
+                    </a>
+                    <a href="{% url 'meter_input_group_def' %}" class="btn btn-info text-white btn-lg fw-bold px-4 shadow-sm rounded-pill">
+                        <i class="fas fa-user-plus me-2"></i> เจ้าของที่ 2 (ใหม่)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row align-items-md-stretch g-4">
+        
+        <div class="col-md-4">
+            <div class="h-100 p-4 bg-white border rounded-3 shadow-sm hover-card text-center d-flex flex-column">
+                <div class="mb-3 text-primary">
+                    <i class="fas fa-bolt fa-3x"></i>
+                </div>
+                <h3 class="fw-bold">จดมิเตอร์รายเดือน</h3>
+                <p class="text-muted mb-4">บันทึกเลขมิเตอร์น้ำและไฟ คำนวณยอดเงินอัตโนมัติ</p>
+                
+                <div class="mt-auto d-grid gap-2">
+                    <a href="{% url 'meter_input' %}" class="btn btn-outline-primary rounded-pill fw-bold">
+                        <i class="fas fa-arrow-right"></i> ไปที่ Sombat
+                    </a>
+                    <a href="{% url 'meter_input_group_def' %}" class="btn btn-outline-info rounded-pill fw-bold">
+                        <i class="fas fa-arrow-right"></i> ไปที่ เจ้าของที่ 2
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="h-100 p-4 bg-white border rounded-3 shadow-sm hover-card text-center d-flex flex-column">
+                <div class="mb-3 text-success">
+                    <i class="fas fa-file-invoice-dollar fa-3x"></i>
+                </div>
+                <h3 class="fw-bold">ประวัติบิล / ใบเสร็จ</h3>
+                <p class="text-muted mb-4">ดูรายการบิลย้อนหลัง พิมพ์ใบเสร็จซ้ำ หรือแก้ไขข้อมูลการชำระเงิน</p>
+                
+                <div class="mt-auto">
+                    <a href="/admin/core/invoice/" class="btn btn-outline-success rounded-pill w-100 fw-bold" target="_blank">
+                        ดูประวัติบิล &raquo;
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="h-100 p-4 bg-dark text-white border rounded-3 shadow-sm hover-card text-center d-flex flex-column">
+                <div class="mb-3 text-warning">
+                    <i class="fas fa-cogs fa-3x"></i>
+                </div>
+                <h3 class="fw-bold">ระบบจัดการ (Admin)</h3>
+                <p class="text-white-50 mb-4">จัดการข้อมูลผู้เช่า เพิ่ม/ลบห้องพัก ตั้งค่าราคาต่อหน่วย และอื่นๆ</p>
+                
+                <div class="mt-auto">
+                    <a href="/admin/" class="btn btn-outline-light rounded-pill w-100 fw-bold" target="_blank">
+                        เข้าสู่ระบบ Admin &raquo;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pt-5 mt-5 text-muted border-top text-center">
+        Created by Phum Sahatchai &copy; 2025
+    </footer>
+</div>
+
+<style>
+    /* เอฟเฟกต์ตอนเอาเมาส์ชี้การ์ด */
+    .hover-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sombat Rental System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f8f9fa; }
+        .navbar-brand { font-weight: 600; }
+        
+        /* เส้นคั่นแนวตั้งบน Navbar */
+        .vr-nav {
+            border-left: 1px solid rgba(255,255,255,0.3);
+            height: 24px;
+            margin: auto 10px;
+            display: none; /* ซ่อนบนมือถือ */
+        }
+        @media (min-width: 992px) {
+            .vr-nav { display: block; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+        <div class="container-fluid px-4"> 
+            <a class="navbar-brand me-3" href="/">🏠 Sombat Rental Design By Sahatchai</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center">
+
+                    {% if user.is_authenticated %}
+                        <div class="vr-nav"></div>
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold" href="{% url 'meter_input' %}">
+                                <i class="fas fa-user-tie"></i> จดมิเตอร์ (Sombat)
+                            </a>
+                        </li>
+
+                        <li class="nav-item ms-lg-2">
+                            <a class="nav-link text-info fw-bold" href="{% url 'meter_input_group_def' %}">
+                                <i class="fas fa-user-plus"></i> จดมิเตอร์ (เจ้าของ 2)
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <span class="navbar-text text-secondary small">
+                                <i class="fas fa-lock"></i> กรุณาเข้าสู่ระบบเพื่อใช้งานเมนูจดมิเตอร์
+                            </span>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin" target="_blank">
+                            <i class="fas fa-cogs"></i> ระบบหลังบ้าน (Admin)
+                        </a>
+                    </li>
+
+                    <div class="vr-nav"></div>
+
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <span class="navbar-text text-light small me-lg-2">
+                                <i class="fas fa-user"></i> {{ user.username }}
+                            </span>
+                        </li>
+                        <li class="nav-item">
+  <form method="post" action="{% url 'logout' %}" class="d-inline">
+    {% csrf_token %}
+    <button type="submit" class="nav-link text-danger fw-bold btn btn-link p-0 border-0">
+      <i class="fas fa-right-from-bracket"></i> Logout
+    </button>
+  </form>
+</li>
+
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link text-success fw-bold" href="{% url 'login' %}">
+                                <i class="fas fa-right-to-bracket"></i> Login
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid main-content px-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
